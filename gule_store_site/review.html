@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dff5ff"><title>รีวิวลูกค้า | Gule Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .review-page{max-width:760px;margin:28px auto 70px;padding:0 16px}
+    .review-nav{height:62px;border:1px solid #cceafa;border-radius:20px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;box-shadow:0 8px 25px #5599c115}
+    .back-link,.line-link{border:0;border-radius:14px;background:#edf9ff;color:#286b9a;padding:9px 14px;font-weight:600}
+    .review-nav-title{text-align:center;line-height:1.2}.review-nav-title small{display:block;font-size:.62rem;letter-spacing:.18em;color:#409ac8}.review-nav-title b{font-size:.9rem}
+    .review-page-card{margin-top:16px;background:#fff;border:1px solid #d4edf9;border-radius:26px;padding:22px;box-shadow:0 10px 30px #5599c115}
+    .review-brand{display:flex;align-items:center;gap:13px}.review-brand img{width:62px;height:62px;object-fit:cover;border-radius:50%;border:3px solid #edf9ff}
+    .review-brand small{display:block;color:#d16d9b;font-size:.65rem;letter-spacing:.16em;font-weight:700}.review-brand h1{font-size:1.25rem;margin:2px 0}.review-brand p{font-size:.72rem;color:#a48b9a;margin:0}
+    .live-pill{display:inline-block;margin:15px 0 13px;border-radius:30px;padding:6px 12px;background:#effbf4;color:#398bb5;font-size:.68rem}
+    .review-page .rating-panel{padding:0;border:0;box-shadow:none}
+    .review-page .vote-grid{gap:10px}.review-page .vote-button{min-height:78px}
+    .review-page .comments-heading{margin-top:23px}
+    .review-page .comment-form{margin-top:12px}
+    @media(max-width:560px){.review-page{margin-top:12px}.review-page-card{padding:16px}.review-brand h1{font-size:1.05rem}.review-page .vote-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="review-page">
+    <header class="review-nav">
+      <a class="back-link" href="index.html?fromReview=1">↩ ย้อนกลับหน้าหลัก</a>
+      <div class="review-nav-title"><small>GULE STORE</small><b>Customer Voices ♡</b></div>
+      <a class="line-link" href="https://lin.ee/sqpjxUCR" target="_blank" rel="noopener">LINE</a>
+    </header>
+    <section class="review-page-card">
+      <div class="review-brand">
+        <img src="assets/profile-gule-store.webp" alt="Gule Store">
+        <div><small>CUSTOMER VOICES</small><h1>คอมเมนต์ Gule Store ♡</h1><p>กด +1 / -1 หรือฝากข้อความถึงร้านได้เลยค่ะ</p></div>
+      </div>
+      <span class="live-pill">● คะแนนและรีวิวที่บันทึกในเบราว์เซอร์นี้</span>
+      <div class="rating-panel">
+        <div class="vote-grid">
+          <button class="vote-button plus" id="plusVote"><span>+1</span><span><b>Plus one</b><small><strong id="plusCount">0</strong> คะแนน</small></span></button>
+          <button class="vote-button minus" id="minusVote"><span>−1</span><span><b>Minus one</b><small><strong id="minusCount">0</strong> คะแนน</small></span></button>
+        </div>
+        <p class="vote-message" id="voteMessage">ขอบคุณที่ร่วมให้คะแนน Gule Store แล้ว ♡</p>
+      </div>
+    </section>
+    <section class="review-page-card">
+      <div class="comments-heading"><h3>ความคิดเห็นจากลูกค้า</h3><span id="commentCount">0 ความคิดเห็น</span></div>
+      <form class="comment-form" id="commentForm">
+        <label for="customerName">ชื่อที่แสดง <span>(ไม่ระบุตัวตนได้)</span></label><input id="customerName" maxlength="30" placeholder="เว้นว่างไว้เพื่อคอมเมนต์แบบไม่ระบุตัวตน">
+        <label for="commentText">ความคิดเห็น</label><textarea id="commentText" maxlength="400" rows="3" placeholder="เขียนรีวิวของคุณ..." required></textarea>
+        <button type="submit">ส่งความคิดเห็น ♡</button>
+      </form>
+      <div class="comment-list" id="commentList" aria-live="polite"></div>
+      <p class="data-note">เวอร์ชันทดลองนี้เก็บข้อมูลไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ยังไม่ใช่ฐานข้อมูลออนไลน์ที่ซิงก์ข้ามอุปกรณ์</p>
+    </section>
+  </main>
+  <script src="review-page.js"></script>
+</body>
+</html>
